@@ -12,3 +12,17 @@ Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagr
 Grab `Pastr.exe` from the [Releases](../../releases/latest) page and double-click it.
 
 > Windows may show "Windows protected your PC" the first time, because the app isn't code-signed. Click **More info** → **Run anyway**.
+
+## Usage
+
+1. Paste a link.
+2. Press **Download** (or Enter).
+3. The file is saved to your **Downloads** folder and opens automatically. Links with several items (like stories) open the folder instead.
+
+The button doubles as the status: `...` connecting, `45%` downloading, `Download` done, `Failed` something went wrong. The small **?** button shows a quick help.
+
+You can also start a download from the command line:
+
+```
+Pastr.exe "https://www.youtube.com/watch?v=..."
+```
