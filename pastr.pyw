@@ -74,4 +74,38 @@ btn = ttk.Button(root, text="Download", width=18, command=download)
 btn.pack(side="left", padx=(0, 12), pady=12)
 btn.focus()
 
+README = """HOW TO USE
+Paste a link and press Download (or Enter).
+The file is saved in your Downloads folder in the best
+quality available, and opens automatically when done.
+If a link has several items (e.g. stories), the folder opens.
+
+SUPPORTED SITES
+YouTube, Instagram (reels, posts, stories), TikTok,
+X/Twitter, Facebook, Reddit, Kwai, Pinterest, Twitch,
+Vimeo, Threads, Bluesky, SoundCloud and 1000+ others.
+
+STORIES & PRIVATE POSTS
+These need you to be logged in. The app uses the login
+saved in your browser (Firefox, Edge, Chrome, Brave, Opera).
+Firefox or Edge work best. If it fails, close the browser
+and try again.
+
+BUTTON STATUS
+...            connecting
+45%            downloading
+Download       done
+Failed         couldn't download - check the link or login
+
+TIPS
+If a site stops working, update with:
+python -m pip install -U yt-dlp"""
+
+def show_readme():
+    w = tk.Toplevel(root)
+    w.title("Readme")
+    w.resizable(False, False)
+    tk.Label(w, text=README, justify="left", font=("Consolas", 9)).pack(padx=14, pady=12)
+
+ttk.Button(root, text="?", width=3, command=show_readme).pack(side="left", padx=(0, 12))
 root.mainloop()
