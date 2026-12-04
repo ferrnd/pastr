@@ -4,22 +4,21 @@ import yt_dlp, imageio_ffmpeg
 
 OUT = os.path.join(os.path.expanduser("~"), "Downloads")
 BROWSERS = ["firefox", "edge", "chrome", "brave", "opera"]  # login cookies for stories/private posts
+PH = "Paste a link..."
 
 def download():
     url = entry.get().strip()
-    if not url:
+    if not url or url == PH:
         return
     btn.config(state="disabled")
     threading.Thread(target=run, args=(url,), daemon=True).start()
 
+def say(t):
+    root.after(0, btn.config, {"text": t})
+
 def hook(d):
     if d["status"] == "downloading":
-        root.after(0, status.config, {"text": f"Downloading... {d.get('_percent_str', '').strip()}"})
-    elif d["status"] == "finished":
-        root.after(0, status.config, {"text": "Merging audio and video..."})
-
-def say(t):
-    root.after(0, status.config, {"text": t[:140]})
+        say(d.get("_percent_str", "").strip() or "...")
 
 def attempt(url, browser=None):
     opts = {
@@ -40,30 +39,39 @@ def attempt(url, browser=None):
     return [r["filepath"] for e in entries if e for r in (e.get("requested_downloads") or [])]
 
 def run(url):
-    err = None
+    ok = False
     for browser in [None] + BROWSERS:
         try:
-            say("Connecting..." if not browser else f"Trying with {browser} login...")
+            say("...")
             paths = attempt(url, browser)
             if paths:
-                say(f"Done! {len(paths)} file(s). Opening...")
                 os.startfile(paths[0] if len(paths) == 1 else os.path.dirname(paths[0]))
+                ok = True
                 break
-        except Exception as e:
-            err = err or e
-    else:
-        say(f"Error: {err}")
+        except Exception:
+            pass
+    say("Download" if ok else "Failed - try again")
     root.after(0, btn.config, {"state": "normal"})
+
+def ph_in(_):
+    if entry.get() == PH:
+        entry.delete(0, "end"); entry.config(foreground="black")
+
+def ph_out(_):
+    if not entry.get():
+        entry.insert(0, PH); entry.config(foreground="gray")
 
 root = tk.Tk()
 root.title("Pastr")
-root.geometry("480x130")
-entry = ttk.Entry(root, width=60)
-entry.pack(padx=12, pady=(14, 6), fill="x")
+root.resizable(False, False)
+entry = ttk.Entry(root, width=50, foreground="gray")
+entry.insert(0, PH)
+entry.bind("<FocusIn>", ph_in)
+entry.bind("<FocusOut>", ph_out)
 entry.bind("<Return>", lambda e: download())
-entry.focus()
-btn = ttk.Button(root, text="Download", command=download)
-btn.pack()
-status = ttk.Label(root, text="Paste a link and click Download", wraplength=460)
-status.pack(pady=8)
+entry.pack(side="left", padx=(12, 6), pady=12, ipady=3)
+btn = ttk.Button(root, text="Download", width=18, command=download)
+btn.pack(side="left", padx=(0, 12), pady=12)
+btn.focus()
+
 root.mainloop()
