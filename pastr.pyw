@@ -19,7 +19,7 @@ def hook(d):
 
 def run(url):
     opts = {
-        "format": "bestvideo+bestaudio/best",
+        "format": "bestvideo*+bestaudio/best",
         "merge_output_format": "mp4",
         "outtmpl": os.path.join(OUT, "%(uploader|Download)s - %(title).60B [%(id)s].%(ext)s"),
         "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),
