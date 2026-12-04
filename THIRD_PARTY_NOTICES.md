@@ -8,3 +8,7 @@
 - Build configuration: [`build_ffmpeg.sh`](build_ffmpeg.sh)
 
 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
+
+## yt-dlp
+
+[yt-dlp](https://github.com/yt-dlp/yt-dlp) is released under [The Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) and is bundled in `Pastr.exe`.
