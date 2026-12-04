@@ -9,13 +9,14 @@ FFMPEG = os.path.join(BASE, "ffmpeg")
 OUT = os.path.join(os.path.expanduser("~"), "Downloads")
 BROWSERS = ["firefox", "edge", "chrome", "brave", "opera"]  # login cookies for stories/private posts
 PH = "Paste a link..."
+QUALITIES = {"Best": None, "4K": 2160, "1440p": 1440, "1080p": 1080, "720p": 720, "480p": 480, "360p": 360}
 
 def download():
     url = entry.get().strip()
     if not url or url == PH:
         return
     btn.config(state="disabled")
-    threading.Thread(target=run, args=(url,), daemon=True).start()
+    threading.Thread(target=run, args=(url, quality.get()), daemon=True).start()
 
 def say(t):
     root.after(0, btn.config, {"text": t})
@@ -24,9 +25,16 @@ def hook(d):
     if d["status"] == "downloading":
         say(d.get("_percent_str", "").strip() or "...")
 
-def attempt(url, browser=None):
+def video_format(choice):
+    h = QUALITIES[choice]
+    if h is None:
+        return "bestvideo*+bestaudio/best"
+    # Best stream up to the chosen height; fall back to the best available if none fits
+    return f"bestvideo*[height<={h}]+bestaudio/best[height<={h}]/bestvideo*+bestaudio/best"
+
+def attempt(url, choice, browser=None):
     opts = {
-        "format": "bestvideo*+bestaudio/best",
+        "format": video_format(choice),
         "merge_output_format": "mp4",
         "outtmpl": os.path.join(OUT, "%(uploader|Download)s - %(title).60B [%(id)s].%(ext)s"),
         "ffmpeg_location": FFMPEG,
@@ -42,12 +50,12 @@ def attempt(url, browser=None):
     entries = info.get("entries") or [info]
     return [r["filepath"] for e in entries if e for r in (e.get("requested_downloads") or [])]
 
-def run(url):
+def run(url, choice):
     ok = False
     for browser in [None] + BROWSERS:
         try:
             say("...")
-            paths = attempt(url, browser)
+            paths = attempt(url, choice, browser)
             if paths:
                 os.startfile(paths[0] if len(paths) == 1 else os.path.dirname(paths[0]))
                 ok = True
@@ -74,6 +82,9 @@ entry.bind("<FocusIn>", ph_in)
 entry.bind("<FocusOut>", ph_out)
 entry.bind("<Return>", lambda e: download())
 entry.pack(side="left", padx=(12, 6), pady=12, ipady=3)
+quality = ttk.Combobox(root, values=list(QUALITIES), width=6, state="readonly")
+quality.set("Best")
+quality.pack(side="left", padx=(0, 6))
 btn = ttk.Button(root, text="Download", width=18, command=download)
 btn.pack(side="left", padx=(0, 12), pady=12)
 btn.focus()
