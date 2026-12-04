@@ -26,3 +26,11 @@ You can also start a download from the command line:
 ```
 Pastr.exe "https://www.youtube.com/watch?v=..."
 ```
+
+## Supported sites
+
+YouTube, Instagram (reels, posts, stories), TikTok, X/Twitter, Facebook, Reddit, Kwai, Pinterest, Twitch, Vimeo, Threads, Bluesky, SoundCloud and [everything else yt-dlp supports](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md).
+
+### Stories and private posts
+
+These need you to be logged in. Pastr tries the cookies saved in Firefox, Edge, Chrome, Brave and Opera, in that order. Firefox or Edge work best; Chrome often blocks cookie access. If it fails, close the browser and try again.
