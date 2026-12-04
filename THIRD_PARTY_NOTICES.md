@@ -12,3 +12,7 @@ FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 ## yt-dlp
 
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) is released under [The Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) and is bundled in `Pastr.exe`.
+
+## Python and PyInstaller
+
+`Pastr.exe` contains the Python runtime ([PSF License](https://docs.python.org/3/license.html)) and the PyInstaller bootloader ([GPL 2.0 with a bootloader exception](https://github.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt) that allows distributing bundled apps under any license).
