@@ -8,13 +8,13 @@ Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagr
 - Best quality: video and audio are merged into a single MP4.
 - Pick a resolution (4K down to 360p) or grab just the audio as a 320 kbps MP3.
 - Instagram stories and private posts work using the login already saved in your browser.
-- Tiny: an 18 MB single `.exe`, no Python or install needed.
+- Tiny: a 19 MB single `.exe`, no Python or install needed.
 
 ## Download
 
-Grab `Pastr.exe` from the [Releases](../../releases/latest) page and double-click it.
+Grab `Pastr.exe` from the [Releases](../../releases/latest) page and double-click it. Every release is built from source by [GitHub Actions](.github/workflows/release.yml). See the [code signing policy](#code-signing-policy).
 
-> Windows may show "Windows protected your PC" the first time, because the app isn't code-signed. Click **More info** → **Run anyway**.
+> Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info** → **Run anyway**.
 
 ## Usage
 
@@ -59,6 +59,23 @@ build_exe.bat
 ```
 
 The output is `dist\Pastr.exe`. To rebuild the minimal ffmpeg, run `build_ffmpeg.sh` in an MSYS2 UCRT64 shell.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Releases are built from this repository's source code by [GitHub Actions](.github/workflows/release.yml), including the bundled ffmpeg, and only those builds are signed.
+
+**Team roles**
+
+- Committers and reviewers: [ferrnd](https://github.com/ferrnd)
+- Approvers: [ferrnd](https://github.com/ferrnd)
+
+Every signing request is approved manually.
+
+**Privacy policy**
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Pastr only connects to the site of the link you paste, to download that file. To download stories and private posts, it reads the login cookies already saved in your browser and sends them only to that same site. Nothing is collected, stored or sent anywhere else.
 
 ## License
 
