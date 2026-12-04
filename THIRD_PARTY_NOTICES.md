@@ -1,0 +1,10 @@
+# Third-party notices
+
+## FFmpeg
+
+`ffmpeg/ffmpeg.exe` and `ffmpeg/ffprobe.exe` are a minimal build of [FFmpeg](https://ffmpeg.org) 7.1, licensed under the [GNU LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html). No GPL or non-free components are enabled.
+
+- Source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+- Build configuration: [`build_ffmpeg.sh`](build_ffmpeg.sh)
+
+FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
