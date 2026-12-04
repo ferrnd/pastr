@@ -1,5 +1,7 @@
 # Pastr
 
+![Pastr window: a link box, a quality dropdown and a Download button](docs/screenshot.png)
+
 Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagram, TikTok, X and 1000+ other sites in the best quality available, then opens the file for you.
 
 - One text box, one button. That's the whole app.
