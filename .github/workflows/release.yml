@@ -1,0 +1,78 @@
+name: Build and release
+
+# Push a tag like v1.2.0 to build Pastr.exe from source, sign it (once SignPath is set up)
+# and publish it as a GitHub release. "Run workflow" builds without releasing.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-lame
+            mingw-w64-ucrt-x86_64-mpg123
+            make diffutils curl tar xz
+
+      - name: Build minimal ffmpeg from source
+        shell: msys2 {0}
+        run: bash build_ffmpeg.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build Pastr.exe
+        shell: cmd
+        run: build_exe.bat ${{ github.ref_type == 'tag' && github.ref_name || '0.0.0' }}
+
+      - name: Upload unsigned exe
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pastr-unsigned
+          path: dist/Pastr.exe
+
+      - name: Sign with SignPath
+        if: env.SIGNPATH_API_TOKEN != ''
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: pastr
+          signing-policy-slug: release-signing
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed
+
+      - name: Use signed exe
+        if: env.SIGNPATH_API_TOKEN != ''
+        shell: bash
+        run: cp signed/Pastr.exe dist/Pastr.exe
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/Pastr.exe --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/Pastr.exe --title "Pastr $GITHUB_REF_NAME" --generate-notes
+          fi
