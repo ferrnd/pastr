@@ -9,6 +9,10 @@
 
 FFmpeg is a trademark of Fabrice Bellard, originator of the FFmpeg project.
 
+## LAME and mpg123
+
+The FFmpeg build is statically linked with [LAME](https://lame.sourceforge.io) (MP3 encoder) and [mpg123](https://www.mpg123.de) (MP3 decoding, required by LAME), both licensed under the [GNU LGPL 2.0 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html). They come from the MSYS2 packages `mingw-w64-ucrt-x86_64-lame` and `mingw-w64-ucrt-x86_64-mpg123`.
+
 ## yt-dlp
 
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) is released under [The Unlicense](https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE) and is bundled in `Pastr.exe`.
