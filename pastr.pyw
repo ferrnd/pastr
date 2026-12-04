@@ -3,6 +3,7 @@ from tkinter import ttk
 import yt_dlp, imageio_ffmpeg
 
 OUT = os.path.join(os.path.expanduser("~"), "Downloads")
+BROWSERS = ["firefox", "edge", "chrome", "brave", "opera"]  # login cookies for stories/private posts
 
 def download():
     url = entry.get().strip()
@@ -17,24 +18,41 @@ def hook(d):
     elif d["status"] == "finished":
         root.after(0, status.config, {"text": "Merging audio and video..."})
 
-def run(url):
+def say(t):
+    root.after(0, status.config, {"text": t[:140]})
+
+def attempt(url, browser=None):
     opts = {
         "format": "bestvideo*+bestaudio/best",
         "merge_output_format": "mp4",
         "outtmpl": os.path.join(OUT, "%(uploader|Download)s - %(title).60B [%(id)s].%(ext)s"),
         "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),
         "progress_hooks": [hook],
-        "noplaylist": True,
+        "noplaylist": "youtu" in url,
         "quiet": True,
+        "no_warnings": True,
     }
-    try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(url)
-            path = info["requested_downloads"][0]["filepath"]
-        root.after(0, status.config, {"text": "Done! Opening..."})
-        os.startfile(path)
-    except Exception as e:
-        root.after(0, status.config, {"text": f"Error: {e}"[:120]})
+    if browser:
+        opts["cookiesfrombrowser"] = (browser,)
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(url)
+    entries = info.get("entries") or [info]
+    return [r["filepath"] for e in entries if e for r in (e.get("requested_downloads") or [])]
+
+def run(url):
+    err = None
+    for browser in [None] + BROWSERS:
+        try:
+            say("Connecting..." if not browser else f"Trying with {browser} login...")
+            paths = attempt(url, browser)
+            if paths:
+                say(f"Done! {len(paths)} file(s). Opening...")
+                os.startfile(paths[0] if len(paths) == 1 else os.path.dirname(paths[0]))
+                break
+        except Exception as e:
+            err = err or e
+    else:
+        say(f"Error: {err}")
     root.after(0, btn.config, {"state": "normal"})
 
 root = tk.Tk()
@@ -46,6 +64,6 @@ entry.bind("<Return>", lambda e: download())
 entry.focus()
 btn = ttk.Button(root, text="Download", command=download)
 btn.pack()
-status = ttk.Label(root, text="Paste a link and click Download")
+status = ttk.Label(root, text="Paste a link and click Download", wraplength=460)
 status.pack(pady=8)
 root.mainloop()
