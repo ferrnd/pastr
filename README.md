@@ -45,3 +45,11 @@ A normal ffmpeg build is about 80 MB. Pastr only needs ffmpeg to *remux*: copy t
 pip install -r requirements.txt
 python pastr.pyw
 ```
+
+## Build the .exe
+
+```
+build_exe.bat
+```
+
+The output is `dist\Pastr.exe`. To rebuild the minimal ffmpeg, run `build_ffmpeg.sh` in an MSYS2 UCRT64 shell.
