@@ -2,14 +2,14 @@ import os, sys, threading, tkinter as tk
 from tkinter import ttk
 import yt_dlp
 
-# Minimal ffmpeg (remux only, ~1.6 MB) lives in ./ffmpeg, or inside the .exe when frozen
+# Minimal ffmpeg (remux + MP3 only) lives in ./ffmpeg, or inside the .exe when frozen
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 FFMPEG = os.path.join(BASE, "ffmpeg")
 
 OUT = os.path.join(os.path.expanduser("~"), "Downloads")
 BROWSERS = ["firefox", "edge", "chrome", "brave", "opera"]  # login cookies for stories/private posts
 PH = "Paste a link..."
-QUALITIES = {"Best": None, "4K": 2160, "1440p": 1440, "1080p": 1080, "720p": 720, "480p": 480, "360p": 360}
+QUALITIES = {"Best": None, "4K": 2160, "1440p": 1440, "1080p": 1080, "720p": 720, "480p": 480, "360p": 360, "MP3": "mp3"}
 
 def download():
     url = entry.get().strip()
@@ -27,7 +27,7 @@ def hook(d):
 
 def video_format(choice):
     h = QUALITIES[choice]
-    if h is None:
+    if not isinstance(h, int):
         return "bestvideo*+bestaudio/best"
     # Best stream up to the chosen height; fall back to the best available if none fits
     return f"bestvideo*[height<={h}]+bestaudio/best[height<={h}]/bestvideo*+bestaudio/best"
@@ -43,6 +43,10 @@ def attempt(url, choice, browser=None):
         "quiet": True,
         "no_warnings": True,
     }
+    if choice == "MP3":
+        opts["format"] = "bestaudio/best"
+        opts["postprocessors"] = [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "320"}]
+        del opts["merge_output_format"]
     if browser:
         opts["cookiesfrombrowser"] = (browser,)
     with yt_dlp.YoutubeDL(opts) as ydl:
@@ -95,6 +99,14 @@ The file is saved in your Downloads folder in the best
 quality available, and opens automatically when done.
 If a link has several items (e.g. stories), the folder opens.
 
+QUALITY & MP3
+Use the dropdown next to the link box:
+Best           highest quality available (default)
+4K ... 360p    best quality up to that resolution
+MP3            audio only, 320 kbps MP3
+If a video doesn't have the chosen resolution, the best
+available one is downloaded instead.
+
 SUPPORTED SITES
 YouTube, Instagram (reels, posts, stories), TikTok,
 X/Twitter, Facebook, Reddit, Kwai, Pinterest, Twitch,
@@ -123,7 +135,9 @@ def show_readme():
     tk.Label(w, text=README, justify="left", font=("Consolas", 9)).pack(padx=14, pady=12)
 
 ttk.Button(root, text="?", width=3, command=show_readme).pack(side="left", padx=(0, 12))
-if len(sys.argv) > 1:  # Pastr.exe <link> starts right away
+if len(sys.argv) > 1:  # Pastr.exe <link> [quality] starts right away
     entry.delete(0, "end"); entry.insert(0, sys.argv[1]); entry.config(foreground="black")
+    if len(sys.argv) > 2 and sys.argv[2] in QUALITIES:
+        quality.set(sys.argv[2])
     download()
 root.mainloop()
