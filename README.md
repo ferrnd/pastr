@@ -53,3 +53,9 @@ build_exe.bat
 ```
 
 The output is `dist\Pastr.exe`. To rebuild the minimal ffmpeg, run `build_ffmpeg.sh` in an MSYS2 UCRT64 shell.
+
+## License
+
+Pastr is MIT licensed. It bundles [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and a minimal [FFmpeg](https://ffmpeg.org) build (LGPL 2.1+). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Only download content you have the right to download.
