@@ -38,3 +38,10 @@ These need you to be logged in. Pastr tries the cookies saved in Firefox, Edge, 
 ## Why is it so small?
 
 A normal ffmpeg build is about 80 MB. Pastr only needs ffmpeg to *remux*: copy the video and audio streams into one file, without re-encoding. So it ships a custom ffmpeg build with every codec, filter and device stripped out, keeping just the MP4/WebM/MKV/TS containers and the parsers it needs. Result: **1.6 MB**. See [`build_ffmpeg.sh`](build_ffmpeg.sh).
+
+## Run from source
+
+```
+pip install -r requirements.txt
+python pastr.pyw
+```
