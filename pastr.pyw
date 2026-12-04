@@ -112,4 +112,7 @@ def show_readme():
     tk.Label(w, text=README, justify="left", font=("Consolas", 9)).pack(padx=14, pady=12)
 
 ttk.Button(root, text="?", width=3, command=show_readme).pack(side="left", padx=(0, 12))
+if len(sys.argv) > 1:  # Pastr.exe <link> starts right away
+    entry.delete(0, "end"); entry.insert(0, sys.argv[1]); entry.config(foreground="black")
+    download()
 root.mainloop()
