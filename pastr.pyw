@@ -21,7 +21,7 @@ def run(url):
     opts = {
         "format": "bestvideo+bestaudio/best",
         "merge_output_format": "mp4",
-        "outtmpl": os.path.join(OUT, "%(title)s.%(ext)s"),
+        "outtmpl": os.path.join(OUT, "%(uploader|Download)s - %(title).60B [%(id)s].%(ext)s"),
         "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),
         "progress_hooks": [hook],
         "noplaylist": True,
