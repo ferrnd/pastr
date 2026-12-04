@@ -8,7 +8,7 @@ Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagr
 - Best quality: video and audio are merged into a single MP4.
 - Pick a resolution (4K down to 360p) or grab just the audio as a 320 kbps MP3.
 - Instagram stories and private posts work using the login already saved in your browser.
-- Tiny: a 19 MB single `.exe`, no Python or install needed.
+- Small: a ~24 MB single `.exe`, no Python or install needed.
 
 ## Download
 
