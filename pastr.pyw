@@ -1,6 +1,10 @@
-import os, threading, tkinter as tk
+import os, sys, threading, tkinter as tk
 from tkinter import ttk
-import yt_dlp, imageio_ffmpeg
+import yt_dlp
+
+# Minimal ffmpeg (remux only, ~1.6 MB) lives in ./ffmpeg, or inside the .exe when frozen
+BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+FFMPEG = os.path.join(BASE, "ffmpeg")
 
 OUT = os.path.join(os.path.expanduser("~"), "Downloads")
 BROWSERS = ["firefox", "edge", "chrome", "brave", "opera"]  # login cookies for stories/private posts
@@ -25,7 +29,7 @@ def attempt(url, browser=None):
         "format": "bestvideo*+bestaudio/best",
         "merge_output_format": "mp4",
         "outtmpl": os.path.join(OUT, "%(uploader|Download)s - %(title).60B [%(id)s].%(ext)s"),
-        "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),
+        "ffmpeg_location": FFMPEG,
         "progress_hooks": [hook],
         "noplaylist": "youtu" in url,
         "quiet": True,
@@ -98,8 +102,8 @@ Download       done
 Failed         couldn't download - check the link or login
 
 TIPS
-If a site stops working, update with:
-python -m pip install -U yt-dlp"""
+If a site stops working, download the newest
+version from the GitHub Releases page."""
 
 def show_readme():
     w = tk.Toplevel(root)
