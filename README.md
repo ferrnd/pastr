@@ -4,6 +4,7 @@ Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagr
 
 - One text box, one button. That's the whole app.
 - Best quality: video and audio are merged into a single MP4.
+- Pick a resolution (4K down to 360p) or grab just the audio as a 320 kbps MP3.
 - Instagram stories and private posts work using the login already saved in your browser.
 - Tiny: an 18 MB single `.exe`, no Python or install needed.
 
@@ -16,8 +17,9 @@ Grab `Pastr.exe` from the [Releases](../../releases/latest) page and double-clic
 ## Usage
 
 1. Paste a link.
-2. Press **Download** (or Enter).
-3. The file is saved to your **Downloads** folder and opens automatically. Links with several items (like stories) open the folder instead.
+2. Optionally pick a quality in the dropdown: **Best** (default), **4K**, **1440p**, **1080p**, **720p**, **480p**, **360p** or **MP3**. If a video doesn't have the chosen resolution, the best one available is used.
+3. Press **Download** (or Enter).
+4. The file is saved to your **Downloads** folder and opens automatically. Links with several items (like stories) open the folder instead.
 
 The button doubles as the status: `...` connecting, `45%` downloading, `Download` done, `Failed` something went wrong. The small **?** button shows a quick help.
 
@@ -25,6 +27,8 @@ You can also start a download from the command line:
 
 ```
 Pastr.exe "https://www.youtube.com/watch?v=..."
+Pastr.exe "https://www.youtube.com/watch?v=..." 720p
+Pastr.exe "https://www.youtube.com/watch?v=..." MP3
 ```
 
 ## Supported sites
@@ -37,7 +41,7 @@ These need you to be logged in. Pastr tries the cookies saved in Firefox, Edge, 
 
 ## Why is it so small?
 
-A normal ffmpeg build is about 80 MB. Pastr only needs ffmpeg to *remux*: copy the video and audio streams into one file, without re-encoding. So it ships a custom ffmpeg build with every codec, filter and device stripped out, keeping just the MP4/WebM/MKV/TS containers and the parsers it needs. Result: **1.6 MB**. See [`build_ffmpeg.sh`](build_ffmpeg.sh).
+A normal ffmpeg build is about 80 MB. Pastr only needs ffmpeg for two things: *remuxing* (copying the video and audio streams into one file, without re-encoding) and turning audio into MP3. So it ships a custom ffmpeg build with every video codec, filter and device stripped out, keeping just the MP4/WebM/MKV/TS containers, the audio decoders and the LAME MP3 encoder. Result: **2.8 MB**. See [`build_ffmpeg.sh`](build_ffmpeg.sh).
 
 ## Run from source
 
