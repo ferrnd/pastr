@@ -34,3 +34,7 @@ YouTube, Instagram (reels, posts, stories), TikTok, X/Twitter, Facebook, Reddit,
 ### Stories and private posts
 
 These need you to be logged in. Pastr tries the cookies saved in Firefox, Edge, Chrome, Brave and Opera, in that order. Firefox or Edge work best; Chrome often blocks cookie access. If it fails, close the browser and try again.
+
+## Why is it so small?
+
+A normal ffmpeg build is about 80 MB. Pastr only needs ffmpeg to *remux*: copy the video and audio streams into one file, without re-encoding. So it ships a custom ffmpeg build with every codec, filter and device stripped out, keeping just the MP4/WebM/MKV/TS containers and the parsers it needs. Result: **1.6 MB**. See [`build_ffmpeg.sh`](build_ffmpeg.sh).
