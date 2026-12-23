@@ -9,12 +9,24 @@ Paste a link, click **Download**, done. Pastr grabs videos from YouTube, Instagr
 - Pick a resolution (4K down to 360p) or grab just the audio as a 320 kbps MP3.
 - Instagram stories and private posts work using the login already saved in your browser.
 - Small: a ~24 MB single `.exe`, no Python or install needed.
+- Also on [Android](#android).
 
 ## Download
 
 Grab `Pastr.exe` from the [Releases](../../releases/latest) page and double-click it. Every release is built from source by [GitHub Actions](.github/workflows/release.yml). See the [code signing policy](#code-signing-policy).
 
 > Windows may show "Windows protected your PC" the first time, because the app isn't code-signed yet. Click **More info** → **Run anyway**.
+
+### Android
+
+Open the [latest release](../../releases/latest) on your phone, download `Pastr.apk` and open it. Android asks you to allow installs from your browser the first time.
+
+![Pastr on Android](docs/android.png)
+
+- Needs Android 10 or newer. If the phone says the app isn't compatible, use `Pastr-32bit.apk`.
+- Same link box, quality dropdown and **Download** button. You can also tap **Share** in another app and pick Pastr.
+- Keep Pastr open while it downloads: Android may pause it in the background.
+- Stories and private posts don't work on Android, because apps can't read the browser's login.
 
 ## Usage
 
@@ -60,6 +72,16 @@ build_exe.bat
 
 The output is `dist\Pastr.exe`. To rebuild the minimal ffmpeg, run `build_ffmpeg.sh` in an MSYS2 UCRT64 shell.
 
+## Build the Android app
+
+With JDK 17, the Android SDK and Gradle 8.14, run this in the `android` folder:
+
+```
+gradle assembleRelease
+```
+
+The APKs are in `android/build/outputs/apk/release`. [GitHub Actions](.github/workflows/release.yml) builds the released ones and tests a download on an emulator.
+
 ## Code signing policy
 
 Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
@@ -77,8 +99,10 @@ Every signing request is approved manually.
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Pastr only connects to the site of the link you paste, to download that file. To download stories and private posts, it reads the login cookies already saved in your browser and sends them only to that same site. Nothing is collected, stored or sent anywhere else.
 
+The Android app also contacts GitHub when it opens, to get the latest yt-dlp.
+
 ## License
 
-Pastr is MIT licensed. It bundles [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and a minimal [FFmpeg](https://ffmpeg.org) build (LGPL 2.1+). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Pastr is MIT licensed. The Android APKs include [youtubedl-android](https://github.com/yausername/youtubedl-android), so they are distributed under the [GPL 3.0](android/LICENSE). It bundles [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and, on Windows, a minimal [FFmpeg](https://ffmpeg.org) build (LGPL 2.1+). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Only download content you have the right to download.
