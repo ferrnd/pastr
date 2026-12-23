@@ -20,3 +20,9 @@ The FFmpeg build is statically linked with [LAME](https://lame.sourceforge.io) (
 ## Python and PyInstaller
 
 `Pastr.exe` contains the Python runtime ([PSF License](https://docs.python.org/3/license.html)) and the PyInstaller bootloader ([GPL 2.0 with a bootloader exception](https://github.com/pyinstaller/pyinstaller/blob/develop/COPYING.txt) that allows distributing bundled apps under any license).
+
+## Android app
+
+The APKs include [youtubedl-android](https://github.com/yausername/youtubedl-android) 0.18.1, licensed under the [GNU GPL 3.0](android/LICENSE). It bundles yt-dlp, Python, FFmpeg and QuickJS. Because of it, the APKs as a whole are distributed under the GPL 3.0; Pastr's own source code stays MIT.
+
+- Source: https://github.com/yausername/youtubedl-android
