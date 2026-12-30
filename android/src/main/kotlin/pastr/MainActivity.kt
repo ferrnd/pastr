@@ -90,8 +90,8 @@ class MainActivity : Activity() {
         }
         val row = LinearLayout(this).apply {
             isBaselineAligned = false
-            addView(quality, LinearLayout.LayoutParams(0, MATCH_PARENT, 2f))
-            addView(button, LinearLayout.LayoutParams(0, MATCH_PARENT, 3f).apply { setMargins(px(8), 0, px(8), 0) })
+            addView(quality, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f))
+            addView(button, LinearLayout.LayoutParams(0, MATCH_PARENT, 1f).apply { setMargins(px(8), 0, px(8), 0) })
             addView(help, LinearLayout.LayoutParams(px(48), MATCH_PARENT))
         }
         setContentView(LinearLayout(this).apply {
