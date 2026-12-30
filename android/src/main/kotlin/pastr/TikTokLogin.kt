@@ -78,7 +78,7 @@ class LoginActivity : Activity() {
             addView(web, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         })
         // Only opened when there is no session or TikTok refused it, so start clean
-        TikTokLogin.logOut { web.loadUrl("https://www.tiktok.com/login") }
+        TikTokLogin.logOut { web.loadUrl("https://www.tiktok.com/login/phone-or-email/email") }
     }
 
     private fun closeIfLoggedIn() {
