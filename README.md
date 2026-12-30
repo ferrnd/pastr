@@ -26,7 +26,8 @@ Open the [latest release](../../releases/latest) on your phone, download `Pastr.
 - Needs Android 10 or newer. If the phone says the app isn't compatible, use `Pastr-32bit.apk`.
 - Same link box, quality dropdown and **Download** button. You can also tap **Share** in another app and pick Pastr.
 - Keep Pastr open while it downloads: Android may pause it in the background.
-- Stories and private posts don't work on Android, because apps can't read the browser's login.
+- Some TikTok videos only show to logged in people. Pastr then opens TikTok's own login page and retries the download. To log out, tap **?**.
+- Instagram stories and private posts on other sites don't work on Android, because apps can't read the browser's login.
 
 ## Usage
 
@@ -99,7 +100,7 @@ Every signing request is approved manually.
 
 This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. Pastr only connects to the site of the link you paste, to download that file. To download stories and private posts, it reads the login cookies already saved in your browser and sends them only to that same site. Nothing is collected, stored or sent anywhere else.
 
-The Android app also contacts GitHub when it opens, to get the latest yt-dlp.
+The Android app also contacts GitHub when it opens, to get the latest yt-dlp. If you log in to TikTok in it, you type your password on TikTok's own page. The session stays on your phone and is only sent to TikTok, until you log out.
 
 ## License
 
