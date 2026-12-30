@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A clipboard (paste) with a download arrow cut out of it -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF"
-        android:pathData="M49,34h10v22h11l-16,17l-16,-17h11zM37,76h34v6h-34z" />
+    <path android:fillColor="#111111" android:fillType="evenOdd"
+        android:pathData="M40,36h2.5v4a4,4 0 0 0 4,4h15a4,4 0 0 0 4,-4v-4h2.5a5,5 0 0 1 5,5v33a5,5 0 0 1 -5,5h-28a5,5 0 0 1 -5,-5v-33a5,5 0 0 1 5,-5zM50.5,49h7v10h7.5l-11,13l-11,-13h7.5z" />
+    <path android:fillColor="#111111"
+        android:pathData="M48.5,30h11a2.5,2.5 0 0 1 2.5,2.5v5.5a2.5,2.5 0 0 1 -2.5,2.5h-11a2.5,2.5 0 0 1 -2.5,-2.5v-5.5a2.5,2.5 0 0 1 2.5,-2.5z" />
 </vector>

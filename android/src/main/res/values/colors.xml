@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same colors as the Windows app -->
+<resources>
+    <color name="window">#F0F0F0</color>
+    <color name="title_bar">#000000</color>
+    <color name="blue">#0078D7</color>
+    <color name="yellow">#FFC629</color>
+</resources>

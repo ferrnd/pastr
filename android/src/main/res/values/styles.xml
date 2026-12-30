@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material instead of DeviceDefault: phone makers change DeviceDefault, which broke the layout -->
+    <style name="Pastr" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:statusBarColor">@color/title_bar</item>
+        <item name="android:navigationBarColor">@color/window</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:buttonStyle">@style/Pastr.Button</item>
+    </style>
+    <style name="Pastr.Button" parent="@android:style/Widget.Material.Button">
+        <item name="android:background">@drawable/button</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:padding">4dp</item>
+        <item name="android:minWidth">0dp</item>
+    </style>
+</resources>

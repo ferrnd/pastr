@@ -3,9 +3,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="Pastr"
-        android:icon="@drawable/icon"
+        android:icon="@mipmap/icon"
         android:allowBackup="false"
-        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+        android:theme="@style/Pastr">
         <activity
             android:name="pastr.MainActivity"
             android:exported="true"

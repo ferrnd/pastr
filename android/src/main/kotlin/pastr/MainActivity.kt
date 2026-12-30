@@ -5,11 +5,14 @@ import android.app.AlertDialog
 import android.app.DownloadManager
 import android.content.ContentValues
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
 import android.text.InputType
 import android.util.Log
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
@@ -20,9 +23,11 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.Spinner
+import android.widget.TextView
 import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import com.yausername.youtubedl_android.YoutubeDLRequest
+import io.github.ferrnd.pastr.R
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.Executors
@@ -40,18 +45,28 @@ class MainActivity : Activity() {
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         val dp = resources.displayMetrics.density
+        fun px(size: Int) = (size * dp).toInt()
         link = EditText(this).apply {
             hint = "Paste a link..."
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
             imeOptions = EditorInfo.IME_ACTION_GO
+            textSize = 16f
+            setBackgroundResource(R.drawable.field)
+            setPadding(px(12), 0, px(12), 0)
             setOnEditorActionListener { _, _, _ -> button.performClick(); true }
         }
         quality = Spinner(this).apply {
             contentDescription = "Quality"
-            adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, QUALITIES)
+            setBackgroundResource(R.drawable.dropdown)
+            setPadding(px(4), 0, px(24), 0)
+            adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item, QUALITIES).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
         }
         button = Button(this).apply {
             text = "Download"
+            // Shrinks instead of being cut off when the phone uses a very large font
+            setAutoSizeTextTypeUniformWithConfiguration(10, 16, 1, TypedValue.COMPLEX_UNIT_SP)
             setOnClickListener { download() }
         }
         val help = Button(this).apply {
@@ -62,17 +77,28 @@ class MainActivity : Activity() {
                     .setPositiveButton("OK", null).show()
             }
         }
+        val title = TextView(this).apply {
+            text = "Pastr"
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            setBackgroundResource(R.color.title_bar)
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(px(16), px(12), px(16), px(12))
+            val icon = getDrawable(R.mipmap.icon)!!.apply { setBounds(0, 0, px(28), px(28)) }
+            setCompoundDrawablesRelative(icon, null, null, null)
+            compoundDrawablePadding = px(12)
+        }
         val row = LinearLayout(this).apply {
-            addView(quality, LinearLayout.LayoutParams(WRAP_CONTENT, MATCH_PARENT))
-            addView(button, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f))
-            addView(help, LinearLayout.LayoutParams((56 * dp).toInt(), WRAP_CONTENT))
+            isBaselineAligned = false
+            addView(quality, LinearLayout.LayoutParams(0, MATCH_PARENT, 2f))
+            addView(button, LinearLayout.LayoutParams(0, MATCH_PARENT, 3f).apply { setMargins(px(8), 0, px(8), 0) })
+            addView(help, LinearLayout.LayoutParams(px(48), MATCH_PARENT))
         }
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            val pad = (16 * dp).toInt()
-            setPadding(pad, pad, pad, pad)
-            addView(link, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
-            addView(row, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(title, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+            addView(link, LinearLayout.LayoutParams(MATCH_PARENT, px(52)).apply { setMargins(px(16), px(16), px(16), px(8)) })
+            addView(row, LinearLayout.LayoutParams(MATCH_PARENT, px(52)).apply { setMargins(px(16), 0, px(16), 0) })
         })
         takeSharedLink(intent)
         worker.execute(::setUp)
